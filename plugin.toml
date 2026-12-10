@@ -1,0 +1,24 @@
+id = "projecttree.workspace-tree"
+name = "工作区项目树"
+version = "1.0.0"
+description = "把常用项目放在 OpenIDEA 左侧，分好组，点一下就能打开。"
+categories = ["tools"]
+engines.openidea = "^1.22"
+wasm = "dist/plugin.wasm"
+
+[capabilities]
+required = ["storage"]
+optional = ["project.read", "fs.read:~/Library/Application Support/ai.l0ng.openidea/recent.json"]
+
+[capabilities.reasons]
+"storage" = "保存项目分组、工程路径和自定义显示名称。"
+"project.read" = "读取已打开项目的配置，用来显示 Vue、React 等标签。"
+"fs.read:~/Library/Application Support/ai.l0ng.openidea/recent.json" = "读取 OpenIDEA 的最近工程记录，按父目录导入项目树。"
+
+[[contributes.views]]
+id = "project-tree"
+title = "工作区项目树"
+icon = "layers"
+location = "left"
+header = "none"
+web = "web/index.html"

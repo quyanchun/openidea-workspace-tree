@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工作区项目树</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./panel.js" defer></script>
+</head>
+<body>
+  <header class="toolbar">
+    <h1><button id="tree-options" class="tree-options" type="button" aria-label="项目树操作" aria-expanded="false" title="项目树操作">项目树<img src="icons/add.svg" alt=""></button></h1>
+  </header>
+  <label class="search">
+    <img src="icons/search.svg" alt="">
+    <input id="search" type="search" aria-label="搜索项目" placeholder="搜索项目">
+  </label>
+  <div id="status" class="status" role="status" hidden></div>
+  <main id="viewport" aria-label="工作区项目树">
+    <ul id="projects" class="tree"></ul>
+    <p id="empty" class="empty">正在读取项目树…</p>
+  </main>
+  <div id="root-drop" class="root-drop" data-drop="root" hidden>松开移出分组</div>
+  <div id="options" class="menu" hidden></div>
+  <dialog id="editor">
+    <form id="edit-form" method="dialog">
+      <h2 id="edit-title"></h2>
+      <label for="edit-value" id="edit-label"></label>
+      <input id="edit-value" autocomplete="off" maxlength="80">
+      <select id="move-target" aria-label="选择目标分组" hidden></select>
+      <p id="edit-hint" class="hint"></p>
+      <div class="dialog-actions">
+        <button id="edit-cancel" type="button">取消</button>
+        <button class="primary" id="edit-submit" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
